@@ -10,6 +10,8 @@
     --primary-color: #5c72b6;
     --primary-dark-color: #272a56;
     --secondary-color: #ffc548;
+    --font-light: 'Avenir Light';
+    --font-semibold: 'Avenir Book';
 }
 
 html {
@@ -46,6 +48,8 @@ body {
 .left-container,
 .right-container {
     width: calc(100% / 5 * 2);
+    display: flex;
+    flex-direction: column;
 }
 
 .left1-main__wrap {
@@ -55,11 +59,15 @@ body {
 }
 
 .main-header {
-    padding: 2rem 5rem 0;
-    max-width: 80dvh;
-    margin: auto;
+    padding: 1rem 5rem 0;
+    margin: 0 auto;
+    width: 70dvh;
+    max-width: 100%;
 }
 
+.left-main__wrap{
+    flex: 1;
+}
 .map-img__wrap {
     display: flex;
     gap: 2rem;
@@ -145,12 +153,11 @@ body {
 .left-img {
     display: block;
     width: 40%;
-    max-width: 29dvh;
-    height: 29dvh;
+    max-width: 27dvh;
+    height: 27dvh;
     object-fit: contain;
     flex-shrink: 0;
     cursor: pointer;
-
     transform: scale(1);
     opacity: 1;
     transition: transform 0.35s ease, opacity 0.35s ease;
@@ -170,6 +177,54 @@ body {
     opacity: 1;
 }
 
+.ref__wrap{
+    display: flex;
+    gap: 1rem;
+    padding: 0 1rem 6dvh;
+}
+
+.ref__wrap--right{
+    padding-right: 0 !important;
+    justify-content:space-between;
+}
+.ref-middle, .ref-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.ref-middle a{
+    color: black !important;
+    text-decoration: none !important;
+}
+.ref-left-container{
+    display: flex;
+    gap: 1rem;
+}
+
+.mb-3{
+    margin-bottom: 1rem;
+}
+.ref-img__wrap{
+    max-width: 12dvh;
+}
+
+.ref-img__wrap--sm{
+    max-width: 7dvh;
+}
+
+.ref-img__wrap--lg{
+    max-width: 23dvh;
+}
+
+.ref-text{
+    font-size: clamp(0.3rem, 0.8dvh, 0.45rem);
+    line-height: 1;
+    font-family: var(--font-light);
+}
+
+.ref-text b {
+    font-family: var(--font-semibold);
+}
 
 /* loader section*/
 #loader-wrapper {
@@ -339,3 +394,106 @@ body {
         font-size: 8px !important;
     }
 }
+
+
+.map-img__wrap {
+    position: relative;
+}
+
+/* Arrows don't participate in the flex layout */
+.arrow-img {
+    position: absolute;
+    width: 6dvh;
+    height: auto;
+    max-width: 200px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Position arrows between images */
+.arrow-1 {
+    left: 53%;
+    top: 16%;
+    transform: translate(-50%, -50%);
+}
+
+.arrow-2 {
+    right: 47%;
+    bottom: 12%;
+    width: 7dvh;
+}
+
+.arrow-3 {
+    right: 0%;
+    top: 75%;
+}
+
+.arrow-4 {
+    left: 50%;
+    top: 13%;
+    transform: translate(-50%, -50%);
+    width: 5dvh;
+}
+
+.arrow-5 {
+    left: 50%;
+    bottom: 0%;
+    transform: translate(-50%, 40%);
+    width: 8dvh;
+}
+
+.arrow-6{
+    left: 0%;
+    top: 75%;
+}
+
+.arrow-7{
+    left: 53%;
+    top: 20%;
+    transform: translate(-50%, -50%);
+    width: 3dvh;
+}
+.arrow-8{
+    left: 48%;
+    bottom: 0%;
+    transform: translate(-50%, -50%);
+    width: 8dvh;
+}
+.arrow-9{
+    right: 39%;
+    top: 0%;
+    width: 8dvh;
+}
+.arrow-10{
+    left: 51%;
+    bottom: 0%;
+    transform: translate(-50%, -50%);
+    width: 8dvh;
+}
+@media (max-width: 1000px) and (orientation: landscape) {
+    .arrow-img {
+        width: 6.5dvh;
+    }
+
+    .arrow-2, .arrow-5, .arrow-8, .arrow-9, .arrow-10{
+        width: 7.5dvh;
+    }
+
+    .arrow-4{
+        width: 5.5dvh;
+    }
+
+    .arrow-7{
+        width: 3dvh;
+    }
+}
+
+.d-flex {
+    display: flex;
+}
+
+.w-100 {
+    width: 100%;
+}
+

@@ -97,22 +97,44 @@ CLICKABLE_IMAGES.forEach((img) => {
     // Preload replacement image
     const preload = new Image();
     preload.src = newSrc;
-    img.addEventListener("click", () => {
-        // Run animation only once
+    img.addEventListener("click", async () => {
         if (img.dataset.clicked === "true") return;
+    
         img.dataset.clicked = "true";
         img.classList.add("clicked");
+    
+        // Wait for the replacement image to load and decode
+        const replacement = new Image();
+        replacement.src = newSrc;
+    
+        try {
+            await replacement.decode();
+        } catch (error) {
+            console.error("Image decoding failed:", error);
+            return;
+        }
+    
+        // Zoom out
         img.classList.add("zoom-out");
+    
         setTimeout(() => {
-            img.src = newSrc;
-
-            img.classList.remove("zoom-out");
-            img.classList.add("zoom-in");
-
-            setTimeout(() => {
-                img.classList.remove("zoom-in");
-            }, 350);
-
+            // Replace image while invisible
+            img.src = replacement.src;
+    
+            // Force browser to apply the new image state
+            img.getBoundingClientRect();
+    
+            // Start zoom-in on the next frame
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    img.classList.remove("zoom-out");
+                    img.classList.add("zoom-in");
+    
+                    setTimeout(() => {
+                        img.classList.remove("zoom-in");
+                    }, 350);
+                });
+            });
         }, 350);
     });
 });
